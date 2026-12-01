@@ -3,9 +3,16 @@ import React from 'react'
 import './Navbar.css'
 import rayhan from '../assets/rayhan.png'
 
-const Navbar = () => {
+const Navbar = ({ onMenuClick }) => {
   return (
     <div className="navbar">
+
+      <button
+        className="menu-toggle"
+        onClick={onMenuClick}
+      >
+        ☰
+      </button>
 
       <div>
         <h2 className="navbar-title">

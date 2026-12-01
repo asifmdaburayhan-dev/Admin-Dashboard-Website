@@ -1,5 +1,5 @@
 
-import React from 'react'
+import React, { useState } from 'react'
 import { Routes, Route } from 'react-router'
 import Sidebar from './components/Sidebar'
 import Navbar from './components/Navbar'
@@ -12,14 +12,29 @@ import NotFound from './pages/NotFound'
 import './App.css'
 
 const App = () => {
+
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
     <div className="app-layout">
 
-      <Sidebar />
+      <Sidebar
+        isOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+      />
+
+      {menuOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setMenuOpen(false)}
+        ></div>
+      )}
 
       <div className="main-layout">
 
-        <Navbar />
+        <Navbar
+          onMenuClick={() => setMenuOpen(!menuOpen)}
+        />
 
         <div className="main-content">
           <Routes>

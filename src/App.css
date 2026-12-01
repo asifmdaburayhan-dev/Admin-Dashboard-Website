@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 .app-layout {
@@ -6,16 +7,48 @@
     background-color: #f1f5f9;
 }
 
-/* .main-layout {
-    flex: 1;
-    min-width: 0; */
-    .main-layout {
+.main-layout {
     margin-left: 250px;
     flex: 1;
     min-width: 0;
 }
 
-
 .main-content {
     padding: 30px;
+}
+
+/* Mobile Sidebar Overlay */
+.sidebar-overlay {
+    display: none;
+}
+
+/* Tablet Responsive */
+@media (max-width: 768px) {
+
+    .main-layout {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+    }
+
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 15px;
+    }
+
 }
